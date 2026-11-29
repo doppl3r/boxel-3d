@@ -631,6 +631,27 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Boxel Speedrunning Community",
+      "theme": "pink-mountains",
+      "description": "Levels are made by the Boxel Community and are picked by the developer.",
+      "links": [
+        {
+          "class": "discord",
+          "icon": "./svg/discord.svg",
+          "target": "_blank",
+          "text": "Join the Discord",
+          "url": "https://discord.gg/j8fvd4UvbE"
+        }
+      ],
+      "levels": [
+        {
+          "title": "Creation Obstacles",
+          "description": "Creation Obstacles",
+          "author": "The Boxel 3D community"
+        }
+      ]
     }
   ]
 }

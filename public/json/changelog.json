@@ -874,5 +874,11 @@
     "revisions": [
       "Fixed level editor cube deletion bug while rotating"
     ]
+  },
+  {
+    "version": "2.9.5",
+    "revisions": [
+      "Added Boxel Speedrunning Community level pack"
+    ]
   }
 ]
