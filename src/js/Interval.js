@@ -91,6 +91,7 @@ class Interval {
         this.loops[i].sum -= this.loops[i].delay;
         this.loops[i].delta = (timestamp - this.loops[i].timestamp) * this.speed;
         this.loops[i].alpha = this.loops[0].sum / this.loops[0].delay;
+        if (!Number.isFinite(this.loops[i].alpha)) this.loops[i].alpha = 0;
         this.loops[i].fps = 1000 / this.loops[i].delta;
         this.loops[i].frame++;
         this.loops[i].timestamp = timestamp;

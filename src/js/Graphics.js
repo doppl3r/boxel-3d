@@ -57,6 +57,18 @@ class Graphics {
     this.composer.addPass(this.smaaPass); // Anti-aliasing
     this.composer.addPass(this.outputPass); // Gamma/sRGB correction
 
+    // Recover from WebGL context loss (common in Android WebViews)
+    this.canvas.addEventListener('webglcontextlost', e => e.preventDefault(), false);
+    this.canvas.addEventListener('webglcontextrestored', () => {
+      this.resize();
+      this.render();
+    }, false);
+
+    // Resize when the page becomes visible again
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') this.resize();
+    });
+
     // Add window resize logic
     window.addEventListener('resize', function(e) { this.resize(e); }.bind(this));
     this.resize(); // Run resize immediately

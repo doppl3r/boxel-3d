@@ -163,19 +163,14 @@ class App {
   }
 
   updateRender({ delta, alpha }) {
-    // Loop through scene for all children
+    // Isolate render errors so one failing step doesn't skip the draw call
     if (this.play == true) {
-      // Update from new position
-      this.updateChildren(delta, alpha);
-      this.updateCamera();
-      this.timer.render();
-      
-      // Update game objects
-      this.player.updateMatrixWorld();
-      this.player.renderRope(alpha);
-      this.background.update(delta, alpha, app.motion == false);
-      this.background.updateMatrixWorld();
-      this.animation.update(delta, alpha);
+      try {
+        this.updateRenderObjects(delta, alpha);
+      }
+      catch (error) {
+        console.error(error);
+      }
       this.graphics.update(delta);
 
       // Dispatch render event
@@ -187,6 +182,20 @@ class App {
     // Update network animations (tweens)
     this.multiplayer.render(delta, alpha);
     this.multiplayer.players.updateMatrixWorld();
+  }
+
+  updateRenderObjects(delta, alpha) {
+    // Update from new position
+    this.updateChildren(delta, alpha);
+    this.updateCamera();
+    this.timer.render();
+
+    // Update game objects
+    this.player.updateMatrixWorld();
+    this.player.renderRope(alpha);
+    this.background.update(delta, alpha, app.motion == false);
+    this.background.updateMatrixWorld();
+    this.animation.update(delta, alpha);
   }
 
   updateChildren(delta, alpha) {

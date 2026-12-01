@@ -878,7 +878,7 @@
   {
     "version": "2.9.5",
     "revisions": [
-      "Added Boxel Speedrunning Community level pack"
+      "Fixed Android freezing bug"
     ]
   }
 ]
