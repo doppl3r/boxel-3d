@@ -880,5 +880,11 @@
     "revisions": [
       "Fixed Android freezing bug"
     ]
+  },
+  {
+    "version": "2.9.6",
+    "revisions": [
+      "Fixed various bugs"
+    ]
   }
 ]
